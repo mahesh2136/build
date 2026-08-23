@@ -125,6 +125,10 @@ export default function LuckyDrawReader() {
             </div>
           </div>
         )}
+
+        <footer style={styles.footer}>
+          Created by <span style={styles.creatorName}>Mahesh Arkalla</span>
+        </footer>
       </div>
     </div>
   );
@@ -225,5 +229,16 @@ const styles = {
     borderRadius: "6px",
     cursor: "pointer",
     fontSize: "13px",
+  },
+  footer: {
+    marginTop: "32px",
+    paddingTop: "16px",
+    borderTop: "1px solid #f1f5f9",
+    fontSize: "13px",
+    color: "#94a3b8",
+  },
+  creatorName: {
+    color: "#475569",
+    fontWeight: "600",
   },
 };
