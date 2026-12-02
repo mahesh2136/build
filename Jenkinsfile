@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        nodejs 'NodeJS'
-    }
-
     stages {
         stage('Checkout') {
             steps {
@@ -14,7 +10,14 @@ pipeline {
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Verify Node') {
+            steps {
+                sh 'node -v'
+                sh 'npm -v'
+            }
+        }
+
+        stage('Install') {
             steps {
                 sh 'npm install'
             }
