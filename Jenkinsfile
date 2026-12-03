@@ -3,24 +3,28 @@ pipeline {
     agent any
 
     stages {
-        stage('Credential Test') {
+        stage('Build') {
             steps {
-                withCredentials([
-                    string(
-                        credentialsId: 'docker-registry-token',
-                        variable: 'REGISTRY_TOKEN'
-                    )
-                ]) {
-                    sh '''
-                        if [ -n "$REGISTRY_TOKEN" ]; then
-                            echo "Credential is available"
-                        else
-                            echo "Credential is missing"
-                            exit 1
-                        fi
-                    '''
-                }
+                echo 'Building application'
             }
+        }
+    }
+
+    post {
+        success {
+            emailext(
+                subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
+                body: "Build completed successfully.\n${BUILD_URL}",
+                to: 'team@example.com'
+            )
+        }
+
+        failure {
+            emailext(
+                subject: "FAILED: ${JOB_NAME} #${BUILD_NUMBER}",
+                body: "Build failed. Check logs:\n${BUILD_URL}",
+                to: 'team@example.com'
+            )
         }
     }
 }
