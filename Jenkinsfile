@@ -1,31 +1,25 @@
+
 pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
+        stage('Credential Test') {
             steps {
-                git branch: 'main',
-                    credentialsId: 'git',
-                    url: 'git@github.com:mahesh2136/build.git'
-            }
-        }
-
-        stage('Verify Node') {
-            steps {
-                sh 'node -v'
-                sh 'npm -v'
-            }
-        }
-
-        stage('Install') {
-            steps {
-                sh 'npm install'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                sh 'npm run build'
+                withCredentials([
+                    string(
+                        credentialsId: 'docker-registry-token',
+                        variable: 'REGISTRY_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        if [ -n "$REGISTRY_TOKEN" ]; then
+                            echo "Credential is available"
+                        else
+                            echo "Credential is missing"
+                            exit 1
+                        fi
+                    '''
+                }
             }
         }
     }
